@@ -104,6 +104,16 @@ libraries:
     version: 11.2.1
     tests: [event, json]
 
+  dotnet-yamlify:
+    <<: *dotnet
+    name: Yamlify
+    homepage: https://github.com/SwissLife-OSS/Yamlify
+    source: https://www.nuget.org/api/v2/package/Yamlify/1.4.0
+    version: 1.4.0
+    build-script: dotnet-yamlify.sh
+    build-image: dotnet10
+    tests: [event, json]
+
   hs-hsyaml:
     <<: *haskell
     name: HsYAML
