@@ -15,6 +15,10 @@ runtimes:
 #- &java
 #  runtime: java
 #  lang: Java
+- &lean
+  runtime: lean
+  build-script: lean-l4yaml-build.sh
+  lang: Lean
 - &lua
   runtime: lua
   build-script: lua-build.sh
@@ -155,6 +159,15 @@ libraries:
     source: https://github.com/eemeli/yaml/archive/refs/tags/v2.4.5.tar.gz
     build-script: js-yaml-build.sh
     tests: [event, json, yaml]
+
+  l4yaml:
+    <<: *lean
+    name: L4YAML
+    homepage: https://github.com/nasa-jpl/L4YAML
+    lang: Lean
+    source: https://github.com/nasa-jpl/L4YAML/archive/refs/tags/v0.5.0.tar.gz
+    version: 0.5.0
+    tests: [event, json]
 
   lua-lyaml:
     <<: *lua
