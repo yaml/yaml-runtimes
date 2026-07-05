@@ -35,6 +35,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgmp10 \
 COPY --from=build /src/.lake/build/bin/l4yaml-event /opt/l4yaml/bin/l4yaml-event
 COPY --from=build /src/.lake/build/bin/l4yaml-json  /opt/l4yaml/bin/l4yaml-json
 COPY testers /yaml/bin
+# /yaml/info/views.csv advertises the two views + L4YAML's version to the
+# yaml-test-matrix runner (its gather_framework_info reads it; a missing file
+# makes the runner treat the views as unsupported).
+COPY info    /yaml/info/
 RUN chmod +x /yaml/bin/* /opt/l4yaml/bin/*
 ENV PATH="/yaml/bin:/opt/l4yaml/bin:$PATH"
 ENV RUNTIME=lean

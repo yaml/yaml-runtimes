@@ -12,6 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # /build (== var/build/lean) carries /opt/l4yaml/bin/{l4yaml-event,l4yaml-json}
 COPY var/build/lean /
 COPY docker/lean/testers /yaml/bin/
+# /yaml/info/views.csv advertises the two views + version to the matrix runner
+# (yaml-test-matrix's gather_framework_info reads it via `cat /yaml/info/views.csv`).
+COPY docker/lean/info /yaml/info/
 
 RUN chmod +x /yaml/bin/*
 
