@@ -1,0 +1,5 @@
+#!/bin/sh
+# yaml-test-suite JSON tester for L4YAML.
+# Reads a YAML stream on stdin and writes Core-Schema JSON (one document per
+# line) on stdout; exits non-zero on a scan/parse error.
+exec /opt/l4yaml/bin/l4yaml-json "$@"
